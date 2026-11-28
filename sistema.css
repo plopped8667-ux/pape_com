@@ -1,0 +1,280 @@
+/*ESTILOS DEL SISTEMA DINÁMICO PAPE.COM ================= */
+.barra-usuario {
+    width: 100%;
+    box-sizing: border-box;
+    background-color: #222222;
+    color: #ffffff;
+    padding: 8px 5%;
+    text-align: right;
+    font-size: 13px;
+    clear: both;
+}
+
+.barra-usuario a {
+    color: #ffffff;
+    text-decoration: none;
+    margin-left: 16px;
+    font-weight: bold;
+}
+
+.barra-usuario a:hover {
+    text-decoration: underline;
+}
+
+.contador-carrito {
+    display: inline-block;
+    background-color: #c0392b;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 2px 6px;
+    border-radius: 50%;
+    vertical-align: top;
+}
+
+.contenido-principal::after,
+.zona-destacados::after,
+.catalogo-grid::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+.caja-formulario {
+    max-width: 460px;
+    margin: 30px auto;
+    padding: 28px;
+    background-color: #ffffff;
+    border: 1px solid #dcdcdc;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    clear: both;
+}
+
+.caja-formulario h2 {
+    text-align: center;
+    margin-bottom: 18px;
+    color: #222222;
+}
+
+.formulario-pape label {
+    display: block;
+    font-weight: bold;
+    margin-top: 12px;
+    margin-bottom: 5px;
+    color: #333333;
+}
+
+.formulario-pape input,
+.formulario-pape textarea,
+.formulario-pape select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.boton-principal,
+.boton-secundario,
+.boton-peligro {
+    display: inline-block;
+    text-align: center;
+    text-decoration: none;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 16px;
+}
+
+.formulario-pape .boton-principal {
+    width: 100%;
+}
+
+.boton-principal {
+    background-color: #2c2a35;
+    color: #ffffff;
+}
+
+.boton-principal:hover {
+    background-color: #444152;
+}
+
+.boton-secundario {
+    background-color: #6c757d;
+    color: #ffffff;
+}
+
+.boton-secundario:hover {
+    background-color: #545b62;
+}
+
+.boton-peligro {
+    background-color: #c0392b;
+    color: #ffffff;
+}
+
+.alerta-error {
+    background-color: #fdecea;
+    color: #a93226;
+    border: 1px solid #f5c6cb;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 12px;
+    font-size: 13px;
+}
+
+.alerta-exito {
+    background-color: #eafaf1;
+    color: #1e8449;
+    border: 1px solid #a9dfbf;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 12px;
+    font-size: 13px;
+}
+
+.enlace-auxiliar {
+    text-align: center;
+    margin-top: 16px;
+    font-size: 13px;
+}
+
+.acciones-perfil {
+    margin-top: 18px;
+    text-align: center;
+}
+
+.acciones-perfil a {
+    margin: 6px;
+}
+/*INICIO, CATÁLOGO Y DETALLE DE PRODUCTO */
+.encabezado-seccion {
+    max-width: 1100px;
+    margin: 10px auto 20px auto;
+    padding: 0 20px;
+    text-align: center;
+    clear: both;
+}
+
+.encabezado-seccion h2 {
+    color: #222222;
+    margin-bottom: 8px;
+}
+
+.mensaje-vacio {
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 25px;
+    text-align: center;
+    background-color: #ffffff;
+    border: 1px solid #dcdcdc;
+    border-radius: 8px;
+    color: #555555;
+    clear: both;
+}
+
+.detalle-producto {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 28px;
+    background-color: #ffffff;
+    border: 1px solid #dcdcdc;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    align-items: center;
+    clear: both;
+}
+
+.detalle-imagen {
+    flex: 1 1 300px;
+    margin: 0;
+    text-align: center;
+}
+
+.detalle-imagen img {
+    max-width: 100%;
+    max-height: 360px;
+    object-fit: contain;
+    border-radius: 6px;
+    border: 1px solid #eeeeee;
+    padding: 10px;
+    background-color: #fafafa;
+}
+
+.detalle-info {
+    flex: 1 1 340px;
+}
+
+.etiqueta-categoria {
+    display: inline-block;
+    background-color: #2c2a35;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+}
+
+.detalle-info h2 {
+    margin: 0 0 12px 0;
+    font-size: 26px;
+    color: #222222;
+}
+
+.detalle-precio {
+    font-size: 22px;
+    font-weight: bold;
+    color: #c0392b;
+    margin: 0 0 14px 0;
+}
+
+.detalle-descripcion {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #444444;
+    margin-bottom: 20px;
+}
+
+.formulario-agregar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.formulario-agregar label {
+    font-weight: bold;
+    color: #333333;
+}
+
+.formulario-agregar input[type="number"] {
+    width: 80px;
+    padding: 9px;
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+    font-size: 15px;
+    text-align: center;
+}
+
+.formulario-agregar .boton-principal {
+    margin-top: 0;
+}
+
+.acciones-detalle {
+    margin-top: 10px;
+}
+
+.acciones-detalle a {
+    margin-right: 10px;
+}
