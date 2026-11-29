@@ -1,4 +1,4 @@
-/*ESTILOS DEL SISTEMA DINÁMICO PAPE.COM ================= */
+/* ================= ESTILOS DEL SISTEMA DINÁMICO PAPE.COM ================= */
 .barra-usuario {
     width: 100%;
     box-sizing: border-box;
@@ -91,6 +91,12 @@
     margin-top: 16px;
 }
 
+.boton-chico {
+    padding: 6px 10px;
+    font-size: 12px;
+    margin-top: 0;
+}
+
 .formulario-pape .boton-principal {
     width: 100%;
 }
@@ -116,6 +122,10 @@
 .boton-peligro {
     background-color: #c0392b;
     color: #ffffff;
+}
+
+.boton-peligro:hover {
+    background-color: #a93226;
 }
 
 .alerta-error {
@@ -152,7 +162,8 @@
 .acciones-perfil a {
     margin: 6px;
 }
-/*INICIO, CATÁLOGO Y DETALLE DE PRODUCTO */
+
+/* ================= FASE 2: INICIO, CATÁLOGO Y DETALLE DE PRODUCTO ================= */
 .encabezado-seccion {
     max-width: 1100px;
     margin: 10px auto 20px auto;
@@ -277,4 +288,193 @@
 
 .acciones-detalle a {
     margin-right: 10px;
+}
+
+/* ================= FASE 3: CARRITO Y CONFIRMACIÓN DE COMPRA ================= */
+.panel-carrito,
+.panel-compra {
+    max-width: 1000px;
+    margin: 25px auto;
+    padding: 25px;
+    background-color: #ffffff;
+    border: 1px solid #dcdcdc;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    clear: both;
+}
+
+.contenedor-tabla {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.tabla-carrito {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+}
+
+.tabla-carrito th,
+.tabla-carrito td {
+    padding: 12px;
+    border-bottom: 1px solid #e5e5e5;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.tabla-carrito th {
+    background-color: #2c2a35;
+    color: #ffffff;
+    font-size: 13px;
+    text-transform: uppercase;
+}
+
+.celda-producto {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.celda-producto img {
+    width: 56px;
+    height: 56px;
+    object-fit: cover;
+    border-radius: 5px;
+    border: 1px solid #e0e0e0;
+}
+
+.celda-producto a {
+    color: #222222;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.celda-producto a:hover {
+    text-decoration: underline;
+}
+
+.formulario-cantidad {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.entrada-cantidad {
+    width: 64px;
+    padding: 6px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.resumen-carrito {
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 2px solid #eeeeee;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.totales-carrito p {
+    margin: 4px 0;
+    font-size: 15px;
+    color: #333333;
+}
+
+.total-destacado {
+    font-size: 22px;
+    font-weight: bold;
+    color: #c0392b;
+}
+
+.acciones-carrito {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+.acciones-carrito .boton-principal,
+.acciones-carrito .boton-secundario,
+.acciones-carrito .boton-peligro {
+    margin-top: 0;
+}
+
+.distribucion-compra {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+    margin-top: 16px;
+}
+
+.bloque-compra {
+    flex: 1 1 360px;
+}
+
+.bloque-compra h3 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    color: #222222;
+    border-bottom: 2px solid #eeeeee;
+    padding-bottom: 6px;
+}
+
+.lista-resumen {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.lista-resumen li {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 14px;
+}
+
+.recibo-compra {
+    max-width: 760px;
+    margin: 25px auto;
+    padding: 28px;
+    background-color: #ffffff;
+    border: 2px solid #2c2a35;
+    border-radius: 8px;
+    clear: both;
+}
+
+.recibo-encabezado {
+    text-align: center;
+    border-bottom: 2px dashed #cccccc;
+    padding-bottom: 16px;
+    margin-bottom: 18px;
+}
+
+.recibo-encabezado h2 {
+    margin: 0 0 6px 0;
+    color: #1e8449;
+}
+
+.recibo-datos p {
+    margin: 6px 0;
+    font-size: 14px;
+    color: #333333;
+}
+
+.acciones-recibo {
+    margin-top: 22px;
+    text-align: center;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.acciones-recibo .boton-principal,
+.acciones-recibo .boton-secundario {
+    margin-top: 0;
 }
