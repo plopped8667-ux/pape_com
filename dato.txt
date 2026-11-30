@@ -115,6 +115,7 @@
         <section class="columna-nombres">
             <p>NUÑO VILLALPANDO KIMBERLI YAJAIRA</p>
             <p>RAMOS NIEVES ANGEL YAHIR</p>
+            <p>ASCENCIO GONZALEZ VALERIA DENISS</p>
         </section>
     </footer>
 
