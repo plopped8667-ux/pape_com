@@ -1,4 +1,4 @@
-/* ================= ESTILOS DEL SISTEMA DINÁMICO PAPE.COM ================= */
+/*  ESTILOS DEL SISTEMA DINÁMICO PAPE.COM  */
 .barra-usuario {
     width: 100%;
     box-sizing: border-box;
@@ -292,8 +292,9 @@
 
 /* ================= FASE 3: CARRITO Y CONFIRMACIÓN DE COMPRA ================= */
 .panel-carrito,
-.panel-compra {
-    max-width: 1000px;
+.panel-compra,
+.panel-admin {
+    max-width: 1100px;
     margin: 25px auto;
     padding: 25px;
     background-color: #ffffff;
@@ -477,4 +478,96 @@
 .acciones-recibo .boton-principal,
 .acciones-recibo .boton-secundario {
     margin-top: 0;
+}
+
+/* ================= FASE 4: PANEL DE ADMINISTRACIÓN ================= */
+.caja-admin-formulario {
+    background-color: #f8f9fa;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 22px;
+    margin-bottom: 28px;
+}
+
+.caja-admin-formulario h3 {
+    margin-top: 0;
+    margin-bottom: 14px;
+    color: #222222;
+}
+
+.campos-dobles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.campo-grupo {
+    flex: 1 1 240px;
+}
+
+.ayuda-campo {
+    display: block;
+    font-size: 12px;
+    color: #666666;
+    margin-top: 4px;
+}
+
+.casilla-destacado {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    font-weight: bold;
+    color: #333333;
+    cursor: pointer;
+}
+
+.casilla-destacado input[type="checkbox"] {
+    width: auto;
+    margin: 0;
+}
+
+.acciones-formulario-admin {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.acciones-formulario-admin .boton-principal,
+.acciones-formulario-admin .boton-secundario {
+    width: auto;
+    margin-top: 0;
+}
+
+.etiqueta-si,
+.etiqueta-no {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.etiqueta-si {
+    background-color: #eafaf1;
+    color: #1e8449;
+    border: 1px solid #a9dfbf;
+}
+
+.etiqueta-no {
+    background-color: #f2f2f2;
+    color: #666666;
+    border: 1px solid #dcdcdc;
+}
+
+.acciones-tabla {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+}
+
+.acciones-tabla form {
+    margin: 0;
 }
