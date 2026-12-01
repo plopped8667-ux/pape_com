@@ -42,7 +42,7 @@ $articulos_carrito = total_articulos_carrito();
         </section>
         <aside class="header-derecha">
             <a href="carrito.php" class="cart-link" title="Ver carrito">
-                <img src="imagenes/icono_carrito.png" alt="Carrito">
+                <img src="imagenes/carrito.png" alt="Carrito">
                 <?php if ($articulos_carrito > 0): ?>
                     <span class="contador-carrito"><?= $articulos_carrito; ?></span>
                 <?php endif; ?>
