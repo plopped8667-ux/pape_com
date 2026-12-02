@@ -1,7 +1,7 @@
 <?php
 $servidor   = 'localhost';
-$usuario    = 'desarrollo';
-$contrasena = 'Desarrollo22!!';
+$usuario    = 'root';
+$contrasena = '';
 $base_datos = 'pape_com';
 
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
