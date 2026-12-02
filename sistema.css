@@ -571,3 +571,120 @@
 .acciones-tabla form {
     margin: 0;
 }
+
+/* ================= CORRECCIONES: CATEGORÍAS CENTRADAS, PIE COMPLETO Y ROLES ================= */
+html,
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+main,
+.contenido-principal {
+    flex: 1 0 auto;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Centrar las 4 categorías en la barra de navegación (sin mover .barra-usuario) */
+body > nav:not(.barra-usuario),
+header nav:not(.barra-usuario) {
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+body > nav:not(.barra-usuario) ul,
+header nav:not(.barra-usuario) ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+body > nav:not(.barra-usuario) li,
+header nav:not(.barra-usuario) li {
+    float: none;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+body > nav:not(.barra-usuario) a,
+header nav:not(.barra-usuario) a {
+    display: inline-block;
+    text-align: center;
+}
+
+/* Pie de página pegado abajo y al 100% del ancho */
+footer {
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+    margin: auto 0 0 0;
+    float: none;
+    clear: both;
+    text-align: center;
+}
+
+/* Sección de gestión de roles en el panel admin */
+.bloque-admin-usuarios {
+    margin-top: 36px;
+    padding-top: 24px;
+    border-top: 2px solid #e5e5e5;
+}
+
+.etiqueta-admin,
+.etiqueta-cliente {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.etiqueta-admin {
+    background-color: #2c2a35;
+    color: #ffffff;
+}
+
+.etiqueta-cliente {
+    background-color: #eceff1;
+    color: #37474f;
+    border: 1px solid #cfd8dc;
+}
+
+.texto-cuenta-propia {
+    font-size: 12px;
+    color: #666666;
+    font-style: italic;
+}
+
+.folio-destacado {
+    display: inline-block;
+    background-color: #eafaf1;
+    color: #1e8449;
+    border: 1px dashed #1e8449;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin: 10px 0;
+}

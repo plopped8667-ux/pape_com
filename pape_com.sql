@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: localhost
--- Tiempo de generación: 28-11-2026 a las 23:50:05
+-- Tiempo de generación: 02-12-2026 a las 04:56:54
 -- Versión del servidor: 8.0.46-0ubuntu0.24.04.5
 -- Versión de PHP: 8.3.6
 
@@ -28,12 +28,21 @@ SET time_zone = "+00:00";
 --
 
 CREATE TABLE `detalle_pedidos` (
-  `id` int UNSIGNED NOT NULL,
-  `pedido_id` int UNSIGNED NOT NULL,
-  `producto_id` int UNSIGNED NOT NULL,
-  `cantidad` int UNSIGNED NOT NULL,
-  `precio_unitario` decimal(10,2) UNSIGNED NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish2_ci;
+  `id` int NOT NULL,
+  `pedido_id` int NOT NULL,
+  `producto_id` int NOT NULL DEFAULT '0',
+  `nombre_producto` varchar(120) NOT NULL,
+  `cantidad` int NOT NULL,
+  `precio_unitario` decimal(10,2) NOT NULL,
+  `subtotal` decimal(10,2) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Volcado de datos para la tabla `detalle_pedidos`
+--
+
+INSERT INTO `detalle_pedidos` (`id`, `pedido_id`, `producto_id`, `nombre_producto`, `cantidad`, `precio_unitario`, `subtotal`) VALUES
+(1, 1, 13, 'Libretas', 1, 25.00, 25.00);
 
 -- --------------------------------------------------------
 
@@ -42,11 +51,23 @@ CREATE TABLE `detalle_pedidos` (
 --
 
 CREATE TABLE `pedidos` (
-  `id` int UNSIGNED NOT NULL,
-  `usuario_id` int UNSIGNED NOT NULL,
-  `total` decimal(10,2) UNSIGNED NOT NULL,
-  `fecha` timestamp NULL DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish2_ci;
+  `id` int NOT NULL,
+  `folio` varchar(30) NOT NULL,
+  `usuario_id` int NOT NULL DEFAULT '0',
+  `usuario` varchar(100) NOT NULL,
+  `direccion` text NOT NULL,
+  `metodo_pago` varchar(60) NOT NULL,
+  `total_piezas` int NOT NULL,
+  `total` decimal(10,2) NOT NULL,
+  `fecha_compra` timestamp NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Volcado de datos para la tabla `pedidos`
+--
+
+INSERT INTO `pedidos` (`id`, `folio`, `usuario_id`, `usuario`, `direccion`, `metodo_pago`, `total_piezas`, `total`, `fecha_compra`) VALUES
+(1, 'PAPE-20261202-3328', 1, 'pol', 'calle lis 34', 'Transferencia bancaria', 1, 25.00, '2026-12-02 04:48:59');
 
 -- --------------------------------------------------------
 
@@ -129,7 +150,8 @@ CREATE TABLE `usuarios` (
 --
 
 INSERT INTO `usuarios` (`id`, `usuario`, `contra`, `rol`, `creado_en`) VALUES
-(1, 'Ryan', '$2y$10$x1utHDKeCl50ps07WUljuumACKn7kfH6uMx3JAIyrNDH.iu5/QTmK', 'admin', '2026-11-28 22:47:12');
+(1, 'pol', '$2y$10$ssPQw.SUPQRWu5bGPf7OWOTIkMu2kLlBsAR7fT6HtheevsPYtOS.a', 'admin', '2026-11-29 00:44:36'),
+(3, 'kim', '$2y$10$bQ7lnq0CxHXzYrhBXRzIFeEmOjy.clnnHK2eQ4VP9v2of6Keg.8Ty', 'cliente', '2026-11-29 01:04:46');
 
 --
 -- Índices para tablas volcadas
@@ -140,15 +162,14 @@ INSERT INTO `usuarios` (`id`, `usuario`, `contra`, `rol`, `creado_en`) VALUES
 --
 ALTER TABLE `detalle_pedidos`
   ADD PRIMARY KEY (`id`),
-  ADD KEY `pedido_id` (`pedido_id`),
-  ADD KEY `producto_id` (`producto_id`);
+  ADD KEY `idx_pedido_id` (`pedido_id`);
 
 --
 -- Indices de la tabla `pedidos`
 --
 ALTER TABLE `pedidos`
   ADD PRIMARY KEY (`id`),
-  ADD KEY `usuario_id` (`usuario_id`);
+  ADD UNIQUE KEY `folio` (`folio`);
 
 --
 -- Indices de la tabla `productos`
@@ -171,13 +192,13 @@ ALTER TABLE `usuarios`
 -- AUTO_INCREMENT de la tabla `detalle_pedidos`
 --
 ALTER TABLE `detalle_pedidos`
-  MODIFY `id` int UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT de la tabla `pedidos`
 --
 ALTER TABLE `pedidos`
-  MODIFY `id` int UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT de la tabla `productos`
@@ -189,24 +210,7 @@ ALTER TABLE `productos`
 -- AUTO_INCREMENT de la tabla `usuarios`
 --
 ALTER TABLE `usuarios`
-  MODIFY `id` int UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
-
---
--- Restricciones para tablas volcadas
---
-
---
--- Filtros para la tabla `detalle_pedidos`
---
-ALTER TABLE `detalle_pedidos`
-  ADD CONSTRAINT `detalle_pedidos_ibfk_1` FOREIGN KEY (`pedido_id`) REFERENCES `pedidos` (`id`) ON DELETE CASCADE,
-  ADD CONSTRAINT `detalle_pedidos_ibfk_2` FOREIGN KEY (`producto_id`) REFERENCES `productos` (`id`) ON DELETE CASCADE;
-
---
--- Filtros para la tabla `pedidos`
---
-ALTER TABLE `pedidos`
-  ADD CONSTRAINT `pedidos_ibfk_1` FOREIGN KEY (`usuario_id`) REFERENCES `usuarios` (`id`) ON DELETE CASCADE;
+  MODIFY `id` int UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
